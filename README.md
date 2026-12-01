@@ -8,9 +8,9 @@ It is also highly customizable, letting customers redefine various aspects of th
 
 ## Requirements
 
-1. Xcode 16.0+
+1. Xcode 26.0+
 1. Swift 5+
-1. Deployment target: iOS 14+
+1. Deployment target: iOS 16+
 
 ## Installation
 ### Adding the TomTomSDKNavigationFrameworks package to your Xcode project
@@ -32,7 +32,7 @@ It is also highly customizable, letting customers redefine various aspects of th
 ### Adding the TomTomSDKNavigationFrameworks package to your SPM package
 1. Add next line to your package dependencies in the `Package.swift` file:
     ```swift
-    .package(url: "https://github.com/tomtom-international/tomtom-sdk-spm-navigation", exact: "0.75.4")
+    .package(url: "https://github.com/tomtom-international/tomtom-sdk-spm-navigation", exact: "0.76.1")
     ```
     > We recommend using the `exact` version to have a consistent resolution.
 2. Add next required module to your target dependencies in the `Package.swift` file, e.g.:
@@ -43,12 +43,12 @@ It is also highly customizable, letting customers redefine various aspects of th
     ```swift
     let package = Package(
         name: "MyLibrary",
-        platforms: [.iOS(.v15)],
+        platforms: [.iOS(.v16)],
         products: [
             .library(name: "MyLibrary", targets: ["MyLibrary"]),
         ],
         dependencies: [
-            .package(url: "https://github.com/tomtom-international/tomtom-sdk-spm-navigation", exact: "0.75.4")
+            .package(url: "https://github.com/tomtom-international/tomtom-sdk-spm-navigation", exact: "0.76.1")
         ],
         targets: [
            .target(name: "MyLibrary", dependencies: [
@@ -61,4 +61,4 @@ It is also highly customizable, letting customers redefine various aspects of th
 
 ## Usage
 
-For more information, please refer to the [TomTom Navigation SDK documentation](https://developer.tomtom.com/navigation/ios/introduction/introduction).
+For more information, please refer to the [TomTom Navigation SDK documentation](https://staging.docs.tomtom.com/navigation/ios/introduction/introduction).

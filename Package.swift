@@ -11,12 +11,12 @@
 
 import PackageDescription
 
-let sdkVersion = "0.75.4"
+let sdkVersion = "0.76.1"
 
 let package = Package(
     name: "TomTomSDKNavigationFrameworks",
     defaultLocalization: "en",
-    platforms: [.iOS(.v15)],
+    platforms: [.iOS(.v16)],
     products: [ /* products are set later */ ],
     dependencies: [
         .package(url: "https://github.com/tomtom-international/tomtom-sdk-spm-core", exact: Version(stringLiteral: sdkVersion)),
@@ -26,7 +26,7 @@ let package = Package(
 )
 
 let modules: [Module] = [
-    Module("TomTomSDKNavigationEngines", sha: "6f40830870813243bf4f5b42e3534e355900ee2c1a9eca754d1e557421f9d1aa", version: "0.75.4", dependencies: [
+    Module("TomTomSDKNavigationEngines", sha: "1c36a8d871ff67a7b852de83f80cdc4334131b0dc59d87bd46dbdcf86cd8c394", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKRouteReplanner"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
@@ -36,7 +36,7 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKRoutingCommon"),
         .corePackageModule("TomTomSDKFeatureToggle"),
     ]),
-    Module("TomTomSDKNavigation", sha: "7f0da0861d903e0d2ea82c0b2c906fa1769ee113de47a3b3c8e80e8242530cdc", version: "0.75.4", dependencies: [
+    Module("TomTomSDKNavigation", sha: "e726a7c9667a7585d7ae7008be2431718bd0caece788a552da4276668b57e705", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         .navigationPackageModule("TomTomSDKRouteReplanner"),
         .navigationPackageModule("TomTomSDKRouteReplannerInternal"),
@@ -44,6 +44,8 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKMapMatchingEngineCommon"),
         .navigationPackageModule("TomTomSDKRouteProjectionEngineCommon"),
         .navigationPackageModule("TomTomSDKDataManagement"),
+        .navigationPackageModule("TomTomSDKHazards"),
+        .navigationPackageModule("TomTomSDKSafetyCameras"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoute"),
@@ -53,8 +55,9 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKFeatureToggle"),
         .corePackageModule("TomTomSDKVehicle"),
         .corePackageModule("TomTomSDKTelemetry"),
+        .corePackageModule("TomTomSDKTraffic"),
     ]),
-    Module("TomTomSDKNavigationUI", sha: "c1590f3ad05006764ee47458106b5d6e4aebd80d559dad2d0b79d4d4f9f8a870", version: "0.75.4", dependencies: [
+    Module("TomTomSDKNavigationUI", sha: "6f34f96da1bccb7a375a880f94c0c89fef506132331625655ec2aaadbeb29f8d", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         .navigationPackageModule("TomTomSDKNavigation"),
         .navigationPackageModule("TomTomSDKTextToSpeech"),
@@ -69,31 +72,25 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKLocationProvider"),
         .corePackageModule("TomTomSDKVehicle"),
     ]),
-    Module("TomTomSDKTextToSpeechEngine", sha: "143f0b9d480e755652e82fb0bcdc55ed944beca21d0eaa8642ee26de00fb5bdb", version: "0.75.4"),
-    Module("TomTomSDKDefaultTextToSpeech", sha: "6c1b048904ae6d902bbee9df8ebe4022032cddf38e9cdf29ec881322e900a8f0", version: "0.75.4", dependencies: [
+    Module("TomTomSDKTextToSpeechEngine", sha: "f9c30dffb1a68ff2ce71e1cd4f4d1f2e92090975cb3f344c051bc7255ff04518", version: "0.76.1"),
+    Module("TomTomSDKDefaultTextToSpeech", sha: "9d7f98cba564a857400182cb4fed7245648270826811e27c7bdb9af146d86d01", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKTextToSpeechEngine"),
     ]),
-    Module("TomTomSDKTextToSpeech", sha: "212e55a674e9e204b5af7b10c003bddbf067f55a896179b23562bc3be1126dc4", version: "0.75.4", dependencies: [
+    Module("TomTomSDKTextToSpeech", sha: "beeec6a6c38004e97ccaeadad3e876bb059b7e8bcbde6d36155f2eaac84e2389", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKTextToSpeechEngine"),
     ]),
-    Module("TomTomSDKDataStoreUpdater", sha: "f9c6995652550eb75e58289db7f2e2f64db064887c87a30d84537b913df58cd0", version: "0.75.4", dependencies: [
-        .navigationPackageModule("TomTomSDKDataManagement"),
-        .navigationPackageModule("TomTomSDKNavigation"),
-        // core package dependency
-        .corePackageModule("TomTomSDKLocationProvider"),
-    ]),
-    Module("TomTomSDKDataManagement", sha: "d34cdf662bd1d25773e771d8b3b8763a1c2aab7cc1091cd8ed4ad62eac2ad499", version: "0.75.4", dependencies: [
+    Module("TomTomSDKDataManagement", sha: "dc9b63c64e466ee8caacb754151b713610f403287cb560e5050ae0fb35c269c4", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingNDSMapReferencesConversionInternal"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
     ]),
-    Module("TomTomSDKUnifiedLocationDecoder", sha: "e9e38fb2d588bc457a26fe11ef67ed678eba86954a8d997582b7979466155bcb", version: "0.75.4", dependencies: [
+    Module("TomTomSDKUnifiedLocationDecoder", sha: "b284bb0b88fa4df0a1cb8c91efd107055846dfb7801e19043acf77867e5375c1", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingUnifiedOpenLRInternal"),
         .navigationPackageModule("TomTomSDKDataManagement"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
     ]),
-    Module("TomTomSDKRouteReplanner", sha: "67c3b4d48911e6b34b8ed57606b8f3ae380de10667c1ab087f4e1ccee76a9847", version: "0.75.4", dependencies: [
+    Module("TomTomSDKRouteReplanner", sha: "242cdba79025591dcf3588291fcac829f02ecb23b1c333a36bdd90324c06e321", version: "0.76.1", dependencies: [
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoute"),
@@ -101,14 +98,14 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKLocationProvider"),
         .corePackageModule("TomTomSDKRoutingCommon"),
     ]),
-    Module("TomTomSDKRouteReplannerInternal", sha: "513cc2191679aabb0abf9c73767da3fc097490a163281b1bf8278e41e0b593ae", version: "0.75.4", dependencies: [
+    Module("TomTomSDKRouteReplannerInternal", sha: "820c20368748d088733406ac3bcaac5468f2cea0408bb8b2a09d2580405671f3", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKRouteReplanner"),
         // core package dependencies
         .corePackageModule("TomTomSDKRoute"),
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoutingCommon"),
     ]),
-    Module("TomTomSDKRouteReplannerDefault", sha: "ce30b0895d25229c3634b5ca1036d1ba5cdfdccddbc21846b93064db3b1239d1", version: "0.75.4", dependencies: [
+    Module("TomTomSDKRouteReplannerDefault", sha: "15e9e83d4c91f2c44b95a2c40687766e3a16f139004700a9cc069c6f03118210", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKRouteReplanner"),
         .navigationPackageModule("TomTomSDKRouteReplannerInternal"),
         // core package dependencies
@@ -118,7 +115,7 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKRoutingCommon"),
         .corePackageModule("TomTomSDKFeatureToggle"),
     ]),
-    Module("TomTomSDKNavigationVisualization", sha: "22d3b164b154d1faaedad11a5b5377d699d42bce13580c3b40c46493462cf798", version: "0.75.4", dependencies: [
+    Module("TomTomSDKNavigationVisualization", sha: "0fc21a8aea63c2591322d31273da6d67f2b96794f56b8984c4bb5b6bfe3d1ec3", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         .navigationPackageModule("TomTomSDKNavigation"),
         // core package dependencies
@@ -131,9 +128,9 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKFeatureToggle"),
         .corePackageModule("TomTomSDKVisualizationCommon"),
     ]),
-    Module("TomTomSDKBindingFrameworkSecurityInternal", sha: "ba8cdd9907be24ab00df671cbbc7ccce2192f9c40cf1cd77844c06c19e4ba427", version: "0.75.4"),
-    Module("TomTomSDKBindingNavigationTextGenerationInternal", sha: "6f349354486820602f075f32853696f746cf486139bfaddb5ef37ff26af0fb4f", version: "0.75.4"),
-    Module("TomTomSDKNavigationTileStore", sha: "f8c12e1c2613cdf9771865e68d593ce389c32fc9220d2c8637e062788aa27eae", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingFrameworkSecurityInternal", sha: "2ef1ccd3bab6eb4278b357eec9c6eff77f87c4a3cb3dbc8ed8e8e98bd7d614e3", version: "0.76.1"),
+    Module("TomTomSDKBindingNavigationTextGenerationInternal", sha: "79869e785dd38eabf67261b16005c7f914a6e65c56688af97d05ac9a334c1254", version: "0.76.1"),
+    Module("TomTomSDKNavigationTileStore", sha: "610d66d0e212edcd18ab451ebeb1ed10a20da24fa01824c7d7a863e46aa7bde7", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingFrameworkSecurityInternal"),
         .navigationPackageModule("TomTomSDKBindingNavigationTileStoreAccessInternal"),
         .navigationPackageModule("TomTomSDKBindingNDSLiveTileStoreAccessInternal"),
@@ -146,19 +143,19 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKNetworking"),
         .corePackageModule("TomTomSDKTelemetry"),
     ]),
-    Module("TomTomSDKBindingRouteProjectionInternal", sha: "9ed3c5ebad11ec5a5afc2c61ec9cd37a488d76e05c63a85a5b45da857b709ab0", version: "0.75.4"),
-    Module("TomTomSDKBindingNavigationTileStoreAccessInternal", sha: "3197cb4a9973be2f37f10fc2f050518c10a598cde14c90ee603d22fc228fb724", version: "0.75.4"),
-    Module("TomTomSDKBindingUnifiedOpenLRInternal", sha: "8ccff8a6d520ae9f2e6cdc32d15ddc901b483635c44c9841a4925b740a10d2e8", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingRouteProjectionInternal", sha: "9443468c81079805fa198ab0054423e88e0c76cf57a612c7afc91f061e93ce70", version: "0.76.1"),
+    Module("TomTomSDKBindingNavigationTileStoreAccessInternal", sha: "8b6606575eec45d4a16b061e4a51a400a817d6044bbe0fe3783408a74c2a7cb0", version: "0.76.1"),
+    Module("TomTomSDKBindingUnifiedOpenLRInternal", sha: "2ae9c60d59224e30c1096e5c4bf6cf98e4cf45e46dacadcbc34ff0db88cf074d", version: "0.76.1", dependencies: [
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
     ]),
-    Module("TomTomSDKBindingNDSLiveTileStoreAccessInternal", sha: "77df8b7adc0b5ec59ab3e769d52e588be2d7c00a6997d0d1294fad61ae840e5b", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingNDSLiveTileStoreAccessInternal", sha: "7907b9e8d7a8cf1ef91c226abb45017329a43772443ed3450d730480fe5a5629", version: "0.76.1", dependencies: [
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
     ]),
-    Module("TomTomSDKBindingNDSMapReferencesConversionInternal", sha: "c239239b29747a3dd633162b0207a913bc2feb7a185d5eab988145d1c8dadd39", version: "0.75.4"),
-    Module("TomTomSDKBindingNavigationTilingInternal", sha: "dd7754960ca9d8925742920faa7bd1fe3cb66c8793a266405820b4d8ddeb865a", version: "0.75.4"),
-    Module("TomTomSDKRouteProjectionEngineTileStore", sha: "3d91b99663c1316a407f638566a5bc3d749d535bd44dbe1bf8f1a30af7a21122", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingNDSMapReferencesConversionInternal", sha: "9e839c9b3f206f6b2386a26f3a6ca7d6cae7ff1d0c99c5b28c802a8dad36bb4b", version: "0.76.1"),
+    Module("TomTomSDKBindingNavigationTilingInternal", sha: "01017d35a82924df1da63e7537442c28476c0d9881368d3794cff03d9b83ad34", version: "0.76.1"),
+    Module("TomTomSDKRouteProjectionEngineTileStore", sha: "c5938e06645cbdf3c1b1b7a82f669ffec35463b0b53bf712f61942737ecf408a", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingNavigationTileStoreAccessInternal"),
         .navigationPackageModule("TomTomSDKBindingRouteProjectionInternal"),
         .navigationPackageModule("TomTomSDKDataManagement"),
@@ -169,7 +166,7 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoute"),
     ]),
-    Module("TomTomSDKRouteProjectionEngineUnified", sha: "f3122a47f5fa1efa79c5ed38578e80715ae7457415b591fd31d7e9cfdbf874bc", version: "0.75.4", dependencies: [
+    Module("TomTomSDKRouteProjectionEngineUnified", sha: "9ed2af862fbe861317f8fee61fa91038a9f8e10c6ed156f4668842ddee7968f7", version: "0.76.1", dependencies: [
         // core package dependency
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoute"),
@@ -179,7 +176,7 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         .navigationPackageModule("TomTomSDKRouteProjectionEngineCommon"),
     ]),
-    Module("TomTomSDKRouteProjectionEngineCommon", sha: "5e5a21aeebbd55676a5168cb70cf14ae85b839d17a590eaa4fd9ddb27b6f4465", version: "0.75.4", dependencies: [
+    Module("TomTomSDKRouteProjectionEngineCommon", sha: "089299f00c5916d04e4712455d55b9f8fb68c585da0ce067d6b950d4e98d61e9", version: "0.76.1", dependencies: [
         // navigation package dependency
         .navigationPackageModule("TomTomSDKBindingRouteProjectionInternal"),
         .navigationPackageModule("TomTomSDKNavigationEngines"),
@@ -188,8 +185,8 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKRoute"),
         .corePackageModule("TomTomSDKFeatureToggle"),
     ]),
-    Module("TomTomSDKBindingMapMatchingInternal", sha: "47e8e76075f855c9e19fa2f49a0ba70377a4724a22b679fdde055a8389476bba", version: "0.75.4"),
-    Module("TomTomSDKMapMatchingEngineCommon", sha: "5509579f01dc5d4e0063006f32ae8e191702280e5d8869b530354fa4b152e0f0", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingMapMatchingInternal", sha: "5d521ed8ad2501285d4c4fcca177a78edd4b77242bbb2502c746fe46aaf6bdb7", version: "0.76.1"),
+    Module("TomTomSDKMapMatchingEngineCommon", sha: "bf970f9cbddc66c48b6ea46169b203b8feede09a9ee88016909d144b4ff721e3", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingMapMatchingInternal"),
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         // core package dependencies
@@ -199,7 +196,7 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKFeatureToggle"),
         .corePackageModule("TomTomSDKTelemetry"),
     ]),
-    Module("TomTomSDKMapMatchingEngineTileStore", sha: "55a856b4356358eea4dc29cd62033a7db77672a0185ab503ade43b4432359d7b", version: "0.75.4", dependencies: [
+    Module("TomTomSDKMapMatchingEngineTileStore", sha: "e480550b679056ebb64aa5626c9fc5203f007f14df6e00151eac1aa6ee8f182c", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingMapMatchingInternal"),
         .navigationPackageModule("TomTomSDKBindingNavigationTileStoreAccessInternal"),
         .navigationPackageModule("TomTomSDKDataManagement"),
@@ -213,7 +210,7 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKFeatureToggle"),
     ]),
 
-    Module("TomTomSDKMapMatchingEngineUnified", sha: "ee971b6d1ed3e10eff9197cc77d57e1a857665a7735bb01f531e0d4b710f976d", version: "0.75.4", dependencies: [
+    Module("TomTomSDKMapMatchingEngineUnified", sha: "a267d9d6ef4fb95f4673110ea06e7a42ffbd20510c709485907da33ab2a89387", version: "0.76.1", dependencies: [
         // core package dependency
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoute"),
@@ -227,20 +224,20 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKMapMatchingEngineCommon"),
     ]),
 
-    Module("TomTomSDKNavigationHorizonDataAdapter", sha: "d4a8a56289aad974aa0ec6c9444bb04a1b21935c9a114a9756ec767836918059", version: "0.75.4", dependencies: [
+    Module("TomTomSDKNavigationHorizonDataAdapter", sha: "5d759a5717ae9b97a3787c49dcfb87c4e32933e0c4e0734a43a41d27ed4a6670", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         .navigationPackageModule("TomTomSDKDataManagement"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKTelemetry"),
     ]),
-    Module("TomTomSDKSafetyCameras", sha: "fd04f712469a052d14154d1ba2ced550ed808f6b01c2d3eb86fc99c758293aaf", version: "0.75.4", dependencies: [
+    Module("TomTomSDKSafetyCameras", sha: "f329026868c8b0685d91905752f809ab15f77f4d98f038f29238f87a23a9c12b", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingOpenLRInternal"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKMQTT"),
     ]),
-    Module("TomTomSDKSafetyLocationsDataAdapterOnline", sha: "226833a31d55d32dbdf5d0f2948dc2d9244ca5cb2a6f12584bcb4f5b8df29c2a", version: "0.75.4", dependencies: [
+    Module("TomTomSDKSafetyLocationsDataAdapterOnline", sha: "74bb12b34d3d97d9153c6f4b142e7f5cf05302ebcba5900fef5b20223decb86f", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigationHorizonDataAdapter"),
         .navigationPackageModule("TomTomSDKSafetyCameras"),
         .navigationPackageModule("TomTomSDKDataManagement"),
@@ -249,28 +246,30 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKTelemetry"),
         .corePackageModule("TomTomSDKFeatureToggle"),
     ]),
-    Module("TomTomSDKHazards", sha: "0259cc0add85d02ecd04011b3b52dd7e9c937744c5a029ee2531c7e80613b01f", version: "0.75.4", dependencies: [
+    Module("TomTomSDKHazards", sha: "54bf7e3e5d854a6ec57afe827b45bbe913226d947ec9fc2d09956983ae97829f", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingOpenLRInternal"),
         // core package dependencies
         .corePackageModule("TomTomSDKMQTT"),
         .corePackageModule("TomTomSDKCommon"),
+        .corePackageModule("TomTomSDKFeatureToggle"),
     ]),
-    Module("TomTomSDKHazardsDataAdapterOnline", sha: "649d728461d92109ae0cfbca36ee6fab7cab7e9e64d71102c7cc3e3f7ae68e26", version: "0.75.4", dependencies: [
+    Module("TomTomSDKHazardsDataAdapterOnline", sha: "bfeea80a6c0411e49d0d6d97736352c1a035e9fa8103200ba11e9eb5625db149", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKHazards"),
         .navigationPackageModule("TomTomSDKNavigationHorizonDataAdapter"),
         .navigationPackageModule("TomTomSDKDataManagement"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKTelemetry"),
+        .corePackageModule("TomTomSDKFeatureToggle"),
     ]),
-    Module("TomTomSDKLocationTracesRecorder", sha: "b2c6cc8d3d26d7ef1d3a5e9f65d6f9127c5dbe3ada840d59a3e3cabc7cd760fc", version: "0.75.4", dependencies: [
+    Module("TomTomSDKLocationTracesRecorder", sha: "56a9d56e0edcbc10c42505f0e4665520326d3bccaa50467d0746e28e30bf925c", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigation"),
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKLocationProvider"),
     ]),
-    Module("TomTomSDKNavigationOffRoad", sha: "026b22b32aa6fbd526176743e712b67b78e17bf2abe0c00496e16219c283e623", version: "0.75.4", dependencies: [
+    Module("TomTomSDKNavigationOffRoad", sha: "b4b1d84daa50fd01054b3d3fee5895442298d323b53677165303f2fdce16304b", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigation"),
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         .navigationPackageModule("TomTomSDKRouteReplanner"),
@@ -282,7 +281,7 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKRoutePlanner"),
         .corePackageModule("TomTomSDKVehicle"),
     ]),
-    Module("TomTomSDKDataStoreMaintenanceEngine", sha: "5e2586048be88047823c98eb2ed1f4aaaf3f608615c0369682b86d4020ba8270", version: "0.75.4", dependencies: [
+    Module("TomTomSDKDataStoreMaintenanceEngine", sha: "717dcbc2eefd0852d6bd3adc7fd5f0a8db3a61ceb3388e649331f175f08be567", version: "0.76.1", dependencies: [
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         // navigation package dependency
@@ -290,16 +289,16 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKNavigation"),
         .navigationPackageModule("TomTomSDKDataManagement"),
     ]),
-    Module("TomTomSDKBindingVehicleHorizonTileStoreMapInternal", sha: "0cdb7da182adeb95302570380f6e9318b487ec74c6e82b5c72bf3d1acbdf886d", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingVehicleHorizonTileStoreMapInternal", sha: "f73d2413ac98af0f366df7e9db52b86724f75f03f70bd1d9117826f65bc0cf67", version: "0.76.1", dependencies: [
         // navigation package dependency
         .navigationPackageModule("TomTomSDKBindingNavigationTileStoreAccessInternal"),
     ]),
-    Module("TomTomSDKBindingVehicleHorizonUnifiedMapInternal", sha: "b64dee310e039fcf2fcef515a6c0501ce36c0c037169354c3d3365d350b03628", version: "0.75.4"),
-    Module("TomTomSDKBindingVehicleHorizonInternal", sha: "16e07d24a797756894411395fb9fa8c2f653409fa8e02cce0b1e366aaa6a9028", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingVehicleHorizonUnifiedMapInternal", sha: "c326571da1fd9e8df190534de75867ec485df855541a1d07514da54b458844ff", version: "0.76.1"),
+    Module("TomTomSDKBindingVehicleHorizonInternal", sha: "b0e807be00ef3fc08c92362da34a9a772748f4da83d9a0ebadf2c40c39ed4e10", version: "0.76.1", dependencies: [
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
     ]),
-    Module("TomTomSDKHorizonEngineCommon", sha: "5606b27dac3bd21ac6929714c1410474d4f609a789152f599a0678fc73a9927a", version: "0.75.4", dependencies: [
+    Module("TomTomSDKHorizonEngineCommon", sha: "e49ef2da7045dc3830a1d5aa82ca1973ab62ee8f5f9b232e41b2b62ae6609673", version: "0.76.1", dependencies: [
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKLocationProvider"),
@@ -315,7 +314,7 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKTrafficInternal"),
         .corePackageModule("TomTomSDKFeatureToggle"),
     ]),
-    Module("TomTomSDKHorizonEngineUnified", sha: "bae7c595a50e1e4e711279ff09b60d5fe7592c51799dbfa00e74d6eb440a3461", version: "0.75.4", dependencies: [
+    Module("TomTomSDKHorizonEngineUnified", sha: "b8f935f2e8b490fd85a412497ea8dbaf583ea45f6772bb54b3c5696b78a8cc36", version: "0.76.1", dependencies: [
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoutingCommon"),
@@ -335,7 +334,7 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKSafetyLocationsDataAdapterOnline"),
         .navigationPackageModule("TomTomSDKNavigationTileStore"),
     ]),
-    Module("TomTomSDKHorizonEngineTileStore", sha: "1007b37cb1603b97afc965fe21d7f375e62537f512b51344425768552114cc01", version: "0.75.4", dependencies: [
+    Module("TomTomSDKHorizonEngineTileStore", sha: "445fd71d1d5b3fcdef65f8c5f5d78cb76e6284490edae7a219535f13623dff7b", version: "0.76.1", dependencies: [
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKTraffic"),
@@ -354,7 +353,7 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKSafetyCameras"),
         .navigationPackageModule("TomTomSDKSafetyLocationsDataAdapterOnline"),
     ]),
-    Module("TomTomSDKNavigationOnline", sha: "e603ef8838c5a9656226a6885c40368110e10860755565ba27dd48ed4e6cca1c", version: "0.75.4", dependencies: [
+    Module("TomTomSDKNavigationOnline", sha: "a1871b2e5f36698b57bc03bb127f590fd5c48755783946cbcb661d7fef4c1aec", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigation"),
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         .navigationPackageModule("TomTomSDKDataStoreMaintenanceEngine"),
@@ -370,6 +369,7 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKHazards"),
         .navigationPackageModule("TomTomSDKSafetyCameras"),
         .navigationPackageModule("TomTomSDKRouteReplannerDefault"),
+        .navigationPackageModule("TomTomSDKTrafficInternal"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoutePlanner"),
@@ -378,16 +378,16 @@ let modules: [Module] = [
         .corePackageModule("TomTomSDKFeatureToggle"),
         .corePackageModule("TomTomSDKTraffic"),
     ]),
-    Module("TomTomSDKBindingOpenLRInternal", sha: "9e441575e3d238c3dfa98d1c23e83db1ec4db401fad3094f1ab043298fdd1379", version: "0.75.4"),
-    Module("TomTomSDKBindingNavigationTileMapUpdateInternal", sha: "ce20d96704d171b2d391758b7598ef00da84e9f220166cf4e28773d1ad993621", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingOpenLRInternal", sha: "e788dfe5b5df5f61680ecbc1c5bc609f4c144234300922ee6f7301e4b1640d01", version: "0.76.1"),
+    Module("TomTomSDKBindingNavigationTileMapUpdateInternal", sha: "9f35de52c9ad412a6bc7eef0180d8c6b529fca37bb56b58ffce14386c4bfe1ec", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKBindingNavigationTileStoreAccessInternal"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
     ]),
-    Module("TomTomSDKBindingTrafficClientInternal", sha: "2e4173b81e12eb4a11705ed7cb6d144d7a07ec9fb28e55b84230177889668c57", version: "0.75.4", dependencies: [
+    Module("TomTomSDKBindingTrafficClientInternal", sha: "d82a20437d8c0d9837d1c9dd845daec39e49cadb2ccee60febd0b312063ba127", version: "0.76.1", dependencies: [
         .corePackageModule("TomTomSDKCommon"),
     ]),
-    Module("TomTomSDKTrafficInternal", sha: "06d6e6bce8abe3e52caff3560b5ea254e9c63d0ff83225886e67ce74ae692a50", version: "0.75.4", dependencies: [
+    Module("TomTomSDKTrafficInternal", sha: "2d2aacf1c49f63f7e20677592f93852985fc4484a0d0809a391f3666c206c309", version: "0.76.1", dependencies: [
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKTraffic"),
         .corePackageModule("TomTomSDKTelemetry"),
@@ -399,13 +399,45 @@ let modules: [Module] = [
         .navigationPackageModule("TomTomSDKNavigationTileStore"),
     ]),
 
-    Module("TomTomSDKMapTileStoreNavigation", sha: "db58413703eca093ed5033d8347fc018f5bcebef618b5a049be60de1ef301706", version: "0.75.4", dependencies: [
+    Module("TomTomSDKMapTileStoreNavigation", sha: "6fa32ebad5aeb465d15cf6296f20f3077a537ce6fa0d6e989a50976b6166b423", version: "0.76.1", dependencies: [
         .navigationPackageModule("TomTomSDKNavigation"),
         .navigationPackageModule("TomTomSDKNavigationEngines"),
         // core package dependencies
         .corePackageModule("TomTomSDKCommon"),
         .corePackageModule("TomTomSDKRoute"),
         .corePackageModule("TomTomSDKMapTileStoreCommon"),
+    ]),
+    // Init Surface
+    Module("TomTomSDKCommonConfiguration", sha: "291218e940f014eeec9116daabe530381478cd4a62604d3dd94b654d1c9aba76", version: "0.76.1", dependencies: [
+        .navigationPackageModule("TomTomSDKNavigationEngines"),
+        .navigationPackageModule("TomTomSDKNavigationTileStore"),
+        // core package dependencies
+        .corePackageModule("TomTomSDKCommon"),
+        .corePackageModule("TomTomSDKFeatureToggle"),
+        .corePackageModule("TomTomSDKLocationProvider"),
+        .corePackageModule("TomTomSDKMapTileStoreCommon"),
+        .corePackageModule("TomTomSDKTelemetry"),
+    ]),
+    Module("TomTomSDKInit", sha: "24aa0b9afba4973b1a385272a5c50bb20587abf6d588eb63846505057b6704fd", version: "0.76.1", dependencies: [
+        .navigationPackageModule("TomTomSDKCommonConfiguration"),
+        .navigationPackageModule("TomTomSDKHazards"),
+        .navigationPackageModule("TomTomSDKNavigation"),
+        .navigationPackageModule("TomTomSDKNavigationEngines"),
+        .navigationPackageModule("TomTomSDKNavigationOnline"),
+        .navigationPackageModule("TomTomSDKNavigationTileStore"),
+        .navigationPackageModule("TomTomSDKMapTileStoreNavigation"),
+        .navigationPackageModule("TomTomSDKSafetyCameras"),
+        // core package dependencies
+        .corePackageModule("TomTomSDKCommon"),
+        .corePackageModule("TomTomSDKFeatureToggle"),
+        .corePackageModule("TomTomSDKLocationProvider"),
+        .corePackageModule("TomTomSDKReverseGeocoder"),
+        .corePackageModule("TomTomSDKReverseGeocoderOnline"),
+        .corePackageModule("TomTomSDKRoutePlanner"),
+        .corePackageModule("TomTomSDKRoutePlannerOnline"),
+        .corePackageModule("TomTomSDKSearch"),
+        .corePackageModule("TomTomSDKSearchOnline"),
+        .corePackageModule("TomTomSDKTelemetry"),
     ]),
 ]
 
